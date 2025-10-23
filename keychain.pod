@@ -88,9 +88,13 @@ be announced at least two minor releases before any change.
 
 =item * Spaces in HOME and paths
 
-Keychain 2.9.7 hardens all path handling to support home directories and
-private key paths containing spaces. Quoting is preserved when writing
-pidfiles and during key loading; forwarded sockets are never persisted.
+Keychain 2.9.7+ properly handles home directories and private key paths
+containing spaces. All path variables in pidfiles (SSH_AUTH_SOCK) are quoted
+to ensure correct parsing by shells. The implementation uses a robust approach
+that evaluates ssh-agent output in a subshell to extract environment variables
+directly, rather than fragile string parsing. This ensures compatibility even
+if ssh-agent output format changes. File ownership detection uses POSIX-defined
+ls output format with logic to correctly parse usernames containing spaces.
 
 =item * Legacy / Other SSH implementations
 
